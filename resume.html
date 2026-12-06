@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>王柏文｜自動化設備 / 系統整合與全端軟體工程師 履歷</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { ink: '#1E293B', accent: '#0F4C81', sky: '#0284C7' },
+        fontFamily: {
+          sans: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --ink: #1E293B;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --accent: #0F4C81;
+    --accent-2: #0284C7;
+    --tint: #F1F6FB;
+  }
+
+  @page { size: A4 portrait; margin: 0; }
+
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #E5E7EB;
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- A4 紙張 ---------- */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 10mm auto;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .08), 0 8px 24px rgba(15, 23, 42, .06);
+    padding: 13mm 15mm 10mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type { page-break-after: auto; break-after: auto; }
+  .page::before {               /* 頁首細色條 */
+    content: "";
+    position: absolute; inset: 0 0 auto 0;
+    height: 3.5mm;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+  .page-body { flex: 1; display: flex; flex-direction: column; gap: 5.2mm; min-height: 0; }
+  .page-foot {
+    margin-top: 4mm; padding-top: 2.5mm;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; color: #94A3B8;
+  }
+
+  /* ---------- 區塊標題 ---------- */
+  .sec-title {
+    display: flex; align-items: center; gap: 2.5mm;
+    font-size: 11.5pt; font-weight: 700; color: var(--accent);
+    letter-spacing: .02em;
+    margin-bottom: 2.8mm;
+  }
+  .sec-title .en {
+    font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; font-weight: 500;
+    color: #94A3B8; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .sec-title .bar { width: 1.2mm; height: 4.2mm; border-radius: 1mm; background: var(--accent-2); }
+
+  /* ---------- 標籤 ---------- */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+    font-size: 7.6pt; font-weight: 500; line-height: 1;
+    padding: 1mm 1.8mm;
+    margin: 0 1.2mm 1.3mm 0;
+    border: 1px solid #CBD5E1;
+    border-radius: 1.2mm;
+    color: #334155; background: #fff;
+    white-space: nowrap;
+  }
+  .tag.acc { border-color: #A7C3DD; color: var(--accent); background: var(--tint); }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .muted { color: var(--muted); }
+  .hl { color: var(--accent); font-weight: 700; }
+
+  ul.dots { list-style: none; margin: 0; padding: 0; }
+  ul.dots li { position: relative; padding-left: 3.6mm; margin: 1.1mm 0; }
+  ul.dots li::before {
+    content: ""; position: absolute; left: .4mm; top: .62em;
+    width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--accent-2);
+  }
+
+  /* ---------- 經歷時間軸 ---------- */
+  .tl { position: relative; padding-left: 5.5mm; }
+  .tl::before { content: ""; position: absolute; left: 1.2mm; top: 1.5mm; bottom: 1mm; width: 1px; background: var(--line); }
+  .tl-item { position: relative; margin-bottom: 4.2mm; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -5.5mm; top: 1.3mm;
+    width: 2.6mm; height: 2.6mm; border-radius: 50%;
+    background: #fff; border: 2px solid var(--accent-2);
+  }
+  .tl-item.now::before { background: var(--accent-2); }
+
+  /* ---------- 卡片 ---------- */
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 2mm;
+    padding: 3.2mm 3.8mm;
+    background: #fff;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .card.lead { border-left: 1mm solid var(--accent); background: linear-gradient(180deg, #FAFCFE, #fff); }
+
+  /* ---------- 列印按鈕 ---------- */
+  #printBtn {
+    position: fixed; top: 18px; right: 18px; z-index: 50;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 10px;
+    background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 600; border: 0; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 76, 129, .25);
+    transition: background .15s, transform .15s;
+  }
+  #printBtn:hover { background: #0B3C67; transform: translateY(-1px); }
+
+  @media screen and (max-width: 840px) {
+    .page { margin: 0 auto 6mm; }
+    body { overflow-x: auto; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<button id="printBtn" class="print:hidden" onclick="window.print()" aria-label="列印或存成 PDF">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  列印 / 存成 PDF
+</button>
+
+<!-- ======================================================
+     第 1 頁：個人定位、核心技能與工作經歷
+====================================================== -->
+<section class="page">
+  <div class="page-body">
+
+    <!-- Header -->
+    <header class="pt-[2mm]">
+      <div class="flex items-end justify-between">
+        <div>
+          <h1 class="text-[25pt] font-bold leading-none tracking-wide text-ink">
+            王柏文 <span class="font-sans text-[14pt] font-semibold text-slate-400 tracking-normal">Wayne</span>
+          </h1>
+          <p class="mt-[2.6mm] text-[12pt] font-semibold text-accent">自動化設備 / 系統整合與全端軟體工程師</p>
+        </div>
+        <div class="text-right mono text-[7.5pt] text-slate-400 leading-tight">
+          C# · .NET 8 · PLC<br/>OT / IT Integration
+        </div>
+      </div>
+
+      <div class="mt-[4mm] flex flex-wrap items-center gap-x-[6mm] gap-y-[1.5mm] border-y border-slate-200 py-[2.4mm] text-[9pt]">
+        <span class="inline-flex items-center gap-[1.6mm]">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <span class="mono">o22894968@gmail.com</span>
+        </span>
+        <span class="inline-flex items-center gap-[1.6mm]">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>可配合出差與現場支援（FAT / SAT）</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Profile -->
+    <section>
+      <h2 class="sec-title"><span class="bar"></span>個人簡介<span class="en">Profile</span></h2>
+      <p class="text-[10pt] leading-[1.7] text-justify">
+        具備 <span class="hl">9–10 年</span>跨領域實務歷練（五年陸軍軍官 → 科技業軟體主任工程師 → OT/IT 系統整合工程師），兼具
+        <span class="hl">C# / .NET 8</span> 系統架構開發、高併發效能調校與底層 <span class="hl">PLC / 工業通訊</span>軟硬整合能力。
+        熟悉專案可行性評估、進度控管與現場駐點維運，並多次支援中科院離島現場任務，具備高抗壓性與獨立解決複雜問題的即戰力。
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section>
+      <h2 class="sec-title"><span class="bar"></span>核心技能<span class="en">Skills</span></h2>
+      <div class="grid grid-cols-3 gap-[3mm]">
+        <div class="card">
+          <h3 class="text-[9.8pt] font-bold mb-[2mm] flex items-center gap-[1.5mm]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F4C81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            軟體開發與資料庫
+          </h3>
+          <div>
+            <span class="tag acc">C#</span><span class="tag acc">.NET 8</span><span class="tag">ASP.NET WebForms</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Vue 3</span><span class="tag">Nuxt.js</span>
+          </div>
+          <div class="mt-[1mm] pt-[1.8mm] border-t border-dashed border-slate-200">
+            <span class="tag acc">MSSQL（精通）</span><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">TimescaleDB</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-[9.8pt] font-bold mb-[2mm] flex items-center gap-[1.5mm]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F4C81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            工業控制與 OT/IT
+          </h3>
+          <div>
+            <span class="tag acc">三菱 FX5U PLC</span><span class="tag acc">ST 語言</span><span class="tag">GOT HMI</span><span class="tag">RS485 Modbus</span><span class="tag">研華 ICR-2400</span>
+          </div>
+          <ul class="dots text-[8.6pt] mt-[0.5mm] muted">
+            <li>馬達互鎖（Interlock）設計</li>
+            <li>異常警報與防呆邏輯</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="text-[9.8pt] font-bold mb-[2mm] flex items-center gap-[1.5mm]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F4C81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            架構與專案實務
+          </h3>
+          <div>
+            <span class="tag acc">多執行緒 / 高併發</span><span class="tag">MQTT + Telegraf</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">GitHub Actions</span><span class="tag">GCP</span>
+          </div>
+          <ul class="dots text-[8.6pt] mt-[0.5mm] muted">
+            <li>專案進度控管、需求訪談</li>
+            <li>教育訓練與現場維運</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="flex-1">
+      <h2 class="sec-title"><span class="bar"></span>工作經歷<span class="en">Experience</span></h2>
+      <div class="tl">
+
+        <div class="tl-item now">
+          <div class="flex items-baseline justify-between gap-[3mm]">
+            <h3 class="text-[10.5pt] font-bold">錡利鑫實業有限公司<span class="text-slate-300 mx-[1.5mm]">｜</span><span class="text-accent">系統整合測試工程師</span></h3>
+            <span class="mono text-[8pt] text-sky font-semibold whitespace-nowrap">2025/05 – 在職中</span>
+          </div>
+          <p class="text-[8.3pt] muted mb-[1mm]">台中市大肚區</p>
+          <ul class="dots text-[9.3pt]">
+            <li><b>OT/IT 跨域整合與 IIoT 開發：</b>獨立負責三區雲邊協同溫室環控系統，從三菱 FX5U PLC（ST 語言）互鎖邏輯、GOT HMI、RS485 Modbus 感測網路、研華閘道器到雲端時序資料庫管線與儀表板一條龍建置。</li>
+            <li><b>企業內部系統從 0 到 1 建置：</b>以 Python（FastAPI）、PostgreSQL 與 Vue 3 獨立開發企業內部 ERP 系統，並以 Nuxt.js 完成公司形象網站。</li>
+            <li><b>中科院專案與現場出差支援：</b>多次赴離島執行中科院專案現場作業與跨單位協調，於高標準、具時程壓力之工程環境穩定交付。</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="flex items-baseline justify-between gap-[3mm]">
+            <h3 class="text-[10.5pt] font-bold">鑫捷科技股份有限公司<span class="text-slate-300 mx-[1.5mm]">｜</span><span class="text-accent">軟體主任工程師</span></h3>
+            <span class="mono text-[8pt] text-sky font-semibold whitespace-nowrap">2021/10 – 2025/02</span>
+          </div>
+          <p class="text-[8.3pt] muted mb-[1mm]">3 年 5 個月 · 台中市西屯區</p>
+          <ul class="dots text-[9.3pt]">
+            <li>任職兩年由 C# 軟體工程師<b>晉升為技術主任</b>，負責大型公部門系統開發、現場駐點維護、需求訪談、可行性評估、成本估算與專案進度控管。</li>
+            <li>帶領開發團隊交付多項政府專案，技術架構由傳統 ASP.NET WebForms 演進至 <b>.NET 8 + Vue 3 前後端分離</b>架構。</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="flex items-baseline justify-between gap-[3mm]">
+            <h3 class="text-[10.5pt] font-bold">中華民國陸軍<span class="text-slate-300 mx-[1.5mm]">｜</span><span class="text-accent">副連長 / 營後勤官 / 保修排排長</span></h3>
+            <span class="mono text-[8pt] text-sky font-semibold whitespace-nowrap">2015/07 – 2020/06</span>
+          </div>
+          <p class="text-[8.3pt] muted mb-[1mm]">5 年 · 桃園八德 53 工兵群</p>
+          <ul class="dots text-[9.3pt]">
+            <li>負責連隊人員管理、年度演訓資源調度與跨單位協調，具備工廠保修、物料倉儲管理與突發狀況冷靜處置之高抗壓特質。</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-foot"><span>王柏文 · Resume</span><span>1 / 2</span></footer>
+</section>
+
+<!-- ======================================================
+     第 2 頁：代表專案、學歷培訓與附加資訊
+====================================================== -->
+<section class="page">
+  <div class="page-body">
+
+    <!-- Projects -->
+    <section>
+      <h2 class="sec-title"><span class="bar"></span>代表專案<span class="en">Key Projects</span></h2>
+      <div class="flex flex-col gap-[3.2mm]">
+
+        <article class="card lead">
+          <div class="flex items-baseline justify-between gap-[3mm]">
+            <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">01</span>三區雲邊協同溫室環控系統</h3>
+            <span class="text-[8pt] muted whitespace-nowrap">OT/IT 自動化架構</span>
+          </div>
+          <div class="mt-[1.6mm]">
+            <span class="tag acc">三菱 FX5U PLC</span><span class="tag acc">ST語言</span><span class="tag">RS485 Modbus</span><span class="tag">MQTT</span><span class="tag">TimescaleDB</span><span class="tag">FastAPI</span><span class="tag">Vue 3</span><span class="tag">Docker</span>
+          </div>
+          <!-- 資料流示意 -->
+          <div class="my-[1.6mm] flex items-center gap-[1.2mm] text-[7.6pt] mono">
+            <span class="px-[1.8mm] py-[0.8mm] rounded bg-slate-100">PLC / HMI</span><span class="text-slate-400">→</span>
+            <span class="px-[1.8mm] py-[0.8mm] rounded bg-slate-100">RS485 Modbus</span><span class="text-slate-400">→</span>
+            <span class="px-[1.8mm] py-[0.8mm] rounded bg-slate-100">ICR-2400 Gateway</span><span class="text-slate-400">→</span>
+            <span class="px-[1.8mm] py-[0.8mm] rounded bg-slate-100">MQTT + Telegraf</span><span class="text-slate-400">→</span>
+            <span class="px-[1.8mm] py-[0.8mm] rounded bg-[#E6F0F8] text-accent font-semibold">TimescaleDB / Dashboard</span>
+          </div>
+          <ul class="dots text-[9.3pt]">
+            <li>獨立設計並實作底層<b>馬達互鎖（Interlock）與異常警報安全邏輯</b>，確保設備動作防呆。</li>
+            <li>透過研華 ICR-2400 閘道器搭配 MQTT + Telegraf 非同步寫入 TimescaleDB，<b>將高頻資料採集與現場控制迴路解耦</b>，不影響控制節拍；並以 Docker + GitHub Actions 完成雲端自動化部署。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">02</span>農業部林鐵售票系統維護</h3>
+          <div class="mt-[1.6mm]"><span class="tag acc">C#</span><span class="tag acc">.NET 8</span><span class="tag">MSSQL</span></div>
+          <ul class="dots text-[9.3pt]">
+            <li>負責前台售票系統維護與操作流程優化，針對同時大量搶票情境進行<b>高併發與資料庫寫入效能調校</b>，顯著提升系統穩定度。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">03</span>陸軍零附件庫儲派工系統維護</h3>
+          <div class="mt-[1.6mm]"><span class="tag acc">C#</span><span class="tag">ASP.NET WebForms</span><span class="tag">Oracle</span><span class="tag">WinServer</span></div>
+          <ul class="dots text-[9.3pt]">
+            <li>擔任主要維護工程師並<b>派駐現場維運</b>，直接面對現場作業人員快速釐清軟硬體異常，確保大型任務型後勤系統不中斷運行。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">04</span>公部門系統專案控管與企業 ERP 建置</h3>
+          <div class="mt-[1.6mm]"><span class="tag acc">.NET 8</span><span class="tag">FastAPI</span><span class="tag">MSSQL</span><span class="tag">PostgreSQL</span><span class="tag">Vue 3</span></div>
+          <ul class="dots text-[9.3pt]">
+            <li>擔任陸軍 ERP 系統主要開發工程師，負責時程追蹤與操作人員教育訓練；並擔任<b>農試所派車系統、農田水利署財務系統開發專案主管</b>，主導需求分析與風險排除。</li>
+            <li>於現職獨立完成企業內部 ERP 系統架構設計與開發，推動傳統產業數位轉型。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2 class="sec-title"><span class="bar"></span>學歷與專業培訓<span class="en">Education &amp; Training</span></h2>
+      <div class="grid grid-cols-2 gap-[3mm]">
+        <div class="card">
+          <div class="mono text-[8pt] text-sky font-semibold">2011/06 – 2015/06</div>
+          <h3 class="text-[10pt] font-bold mt-[0.8mm]">國防大學理工學院</h3>
+          <p class="text-[9pt] muted">環境資訊及工程學系 · 大學畢業</p>
+        </div>
+        <div class="card">
+          <div class="mono text-[8pt] text-sky font-semibold">2020</div>
+          <h3 class="text-[10pt] font-bold mt-[0.8mm]">資策會（財團法人資訊工業策進會）</h3>
+          <p class="text-[9pt] muted">Java 跨域軟體工程師養成班 結訓 · Spring Boot + Vue.js 實戰開發</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional -->
+    <section class="flex-1">
+      <h2 class="sec-title"><span class="bar"></span>語言、證照與個人特質<span class="en">Additional Info</span></h2>
+      <div class="grid grid-cols-[24mm_1fr] gap-y-[2.2mm] gap-x-[3mm] text-[9.3pt]">
+        <div class="font-bold text-accent">語言能力</div>
+        <div>英文（聽、說、讀、寫皆中等），可閱讀英文技術文件與 SDK 說明。</div>
+        <div class="font-bold text-accent">駕照</div>
+        <div>普通重型機車、普通小型車、職業小型車。</div>
+        <div class="font-bold text-accent">配合度</div>
+        <div>平時維持規律健身，體能與抗壓俱佳，可高度配合專案出差與現場裝機。</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-foot"><span>王柏文 · Resume</span><span>2 / 2</span></footer>
+</section>
+
+</body>
+</html>

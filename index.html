@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王柏文 (Wayne)｜系統整合 / 自動化與全端軟體工程師</title>
+<meta name="description" content="王柏文：C#/.NET 系統架構、高併發效能調校與 PLC/工業通訊軟硬整合。">
+
+<!-- 先套用使用者偏好的深/淺色，避免閃爍 -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light') document.documentElement.classList.remove('dark');
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', '"Noto Sans TC"', '"Microsoft JhengHei"', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'Consolas', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { font-size: 112.5%; }
+  html, body { overflow-x: clip; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+  /* 背景細格線（極淡，不搶戲） */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(113,113,122,.10) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(113,113,122,.10) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  /* 捲動淡入 */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* 呼吸綠點 */
+  @keyframes breathe { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+  .breathe { animation: breathe 2.4s ease-in-out infinite; }
+
+  /* 架構圖節點 */
+  .arch-node { cursor: pointer; transition: border-color .2s, background-color .2s, transform .2s; }
+  .arch-node:hover, .arch-node.active { transform: translateY(-2px); }
+  .arch-node.active { border-color: rgb(34 211 238) !important; }
+  html:not(.dark) .arch-node.active { border-color: rgb(8 145 178) !important; }
+
+  /* Toast */
+  #toast { transition: opacity .25s ease, transform .25s ease; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+  /* ===== 列印 / 匯出 PDF ===== */
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html { scroll-padding-top: 0; }
+    html { font-size: 100%; }
+    body { background: #fff !important; color: #18181b !important; }
+    .no-print { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .grid-bg { display: none !important; }
+    .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+    section { padding-top: 14px !important; padding-bottom: 14px !important; }
+    #hero { padding-top: 0 !important; min-height: 0 !important; }
+    a { text-decoration: none !important; }
+
+    /* A4 寬度低於 md 斷點，列印時強制套用桌機版網格 */
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .md\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    .md\:grid-cols-\[200px_1fr\] { grid-template-columns: 150px 1fr !important; gap: 1.5rem !important; }
+    .md\:col-span-2 { grid-column: span 2 / span 2 !important; }
+    .md\:col-span-4 { grid-column: span 4 / span 4 !important; }
+    .md\:row-span-2 { grid-row: span 2 / span 2 !important; }
+    .md\:flex-row { flex-direction: row !important; }
+    .md\:items-end { align-items: flex-end !important; }
+    .md\:justify-between { justify-content: space-between !important; }
+    #hero h1 { font-size: 40px !important; margin-top: 10px !important; }
+    #skills, #projects, #experience { padding-top: 10px !important; }
+    #contact { padding-top: 20px !important; padding-bottom: 0 !important; }
+
+    /* 架構圖改為水平 */
+    #arch { flex-direction: row !important; align-items: stretch !important; gap: 0 !important; }
+    #arch > div { flex-direction: column !important; width: 36px !important; }
+    #arch .lg\:hidden { display: none !important; }
+    #arch .hidden.lg\:block { display: block !important; }
+    #arch .arch-node { padding: 10px 4px !important; text-align: center !important; }
+    #arch .arch-node > div { flex-direction: column !important; gap: 6px !important; }
+    #arch .arch-node .font-mono { font-size: 10px !important; }
+    .lg\:grid { display: grid !important; }
+  }
+</style>
+</head>
+
+<body class="bg-white text-zinc-800 dark:bg-[#09090B] dark:text-zinc-300 font-sans selection:bg-cyan-400/30">
+
+<!-- ================= 導覽列 ================= -->
+<header class="no-print fixed inset-x-0 top-0 z-50 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-[#09090B]/70 backdrop-blur-xl">
+  <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
+    <a href="#hero" class="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-100">
+      <span class="grid h-7 w-7 place-items-center rounded-md border border-zinc-300 dark:border-zinc-700 font-mono text-xs">W</span>
+      <span class="hidden sm:inline">王柏文</span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm text-zinc-500 dark:text-zinc-400">
+      <a href="#skills" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">技能</a>
+      <a href="#projects" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">專案</a>
+      <a href="#experience" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">經歷</a>
+      <a href="#contact" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">聯絡</a>
+      <a href="resume.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">A4 履歷</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button data-copy-email class="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+        <i data-lucide="mail" class="h-3.5 w-3.5"></i><span class="hidden sm:inline">複製 Email</span>
+      </button>
+      <button id="themeToggle" aria-label="切換深淺色" class="grid h-8 w-8 place-items-center rounded-md border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+        <i data-lucide="sun" class="h-4 w-4 hidden dark:block"></i>
+        <i data-lucide="moon" class="h-4 w-4 block dark:hidden"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="mx-auto max-w-6xl px-5">
+
+<!-- ================= Hero ================= -->
+<section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-28">
+  <div class="grid-bg pointer-events-none absolute inset-x-[-20vw] top-0 h-[520px] -z-10"></div>
+
+  <div class="reveal">
+    <span class="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-3 py-1 text-xs text-zinc-600 dark:text-zinc-400">
+      <span class="relative flex h-2 w-2"><span class="breathe absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
+      <span class="font-mono">Open to Opportunities</span>
+    </span>
+
+    <h1 class="mt-6 text-5xl md:text-7xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+      王柏文 <span class="font-mono text-3xl md:text-5xl font-medium text-zinc-400 dark:text-zinc-500">(Wayne)</span>
+    </h1>
+    <p class="mt-4 text-xl md:text-2xl font-semibold text-cyan-600 dark:text-cyan-400">
+      系統整合 / 自動化與全端軟體工程師
+    </p>
+    <p class="mt-6 max-w-3xl text-base md:text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+      具備 <span class="font-mono text-zinc-900 dark:text-zinc-100">9–10</span> 年跨領域歷練（五年陸軍軍官 → 軟體主任工程師 → OT/IT 系統整合工程師），
+      專精 <span class="text-zinc-900 dark:text-zinc-100 font-medium">C#/.NET 系統架構</span>、
+      <span class="text-zinc-900 dark:text-zinc-100 font-medium">高併發效能調校</span>與
+      <span class="text-zinc-900 dark:text-zinc-100 font-medium">PLC/工業通訊軟硬整合</span>。
+    </p>
+
+    <div class="no-print mt-9 flex flex-wrap gap-3">
+      <a href="#projects" class="inline-flex items-center gap-2 rounded-lg bg-zinc-900 dark:bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-white transition-colors">
+        瀏覽精選專案 <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+      <button data-copy-email class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+        <i data-lucide="copy" class="h-4 w-4"></i> 複製 Email <span class="font-mono text-xs text-zinc-500" data-email-text></span>
+      </button>
+      <button onclick="printPage()" class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition-colors">
+        <i data-lucide="printer" class="h-4 w-4"></i> 列印 / 匯出 PDF
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Bento：核心亮點與技能樹 ================= -->
+<section id="skills" class="py-16 md:py-20">
+  <div class="reveal mb-8 flex items-end justify-between">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">01 / Capabilities</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">核心亮點與技能樹</h2>
+    </div>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-6">
+    <!-- 數據亮點 -->
+    <div class="reveal print-break-avoid md:col-span-2 md:row-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 flex flex-col">
+      <div class="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400"><i data-lucide="gauge" class="h-4 w-4 text-cyan-600 dark:text-cyan-400"></i> 數據亮點</div>
+      <div class="mt-6 flex flex-1 flex-col justify-between gap-6">
+        <div>
+          <div class="font-mono text-5xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">9<span class="text-cyan-600 dark:text-cyan-400">+</span><span class="ml-1 text-xl text-zinc-400">年</span></div>
+          <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">綜合歷練：軍旅 × 軟體 × 自動化</p>
+        </div>
+        <div class="border-t border-zinc-200 dark:border-zinc-800 pt-6">
+          <div class="font-mono text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">3.5<span class="ml-1 text-lg text-zinc-400">年</span></div>
+          <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">軟體主任與專案控管</p>
+        </div>
+        <div class="border-t border-zinc-200 dark:border-zinc-800 pt-6">
+          <div class="font-mono text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">5<span class="ml-1 text-lg text-zinc-400">年</span></div>
+          <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">軍官領導與現場協調</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 軟體開發與資料庫 -->
+    <div class="reveal print-break-avoid md:col-span-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6">
+      <div class="flex items-center gap-2"><i data-lucide="code" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i><h3 class="font-semibold text-zinc-900 dark:text-zinc-100">軟體開發與資料庫</h3></div>
+      <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">從 ASP.NET WebForms 演進至 .NET 8 / Vue 3 前後端分離；精通 MSSQL。</p>
+      <div class="mt-5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-20 shrink-0 font-mono text-xs uppercase tracking-wider text-zinc-400">Backend</span>
+          <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">ASP.NET WebForms</span><span class="tag">Python</span><span class="tag">FastAPI</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-20 shrink-0 font-mono text-xs uppercase tracking-wider text-zinc-400">Frontend</span>
+          <span class="tag">Vue 3</span><span class="tag">Nuxt.js</span><span class="tag">Quasar</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="w-20 shrink-0 font-mono text-xs uppercase tracking-wider text-zinc-400">Database</span>
+          <span class="tag tag-accent">MSSQL</span><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">TimescaleDB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 工業控制與 OT/IT -->
+    <div class="reveal print-break-avoid md:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6">
+      <div class="flex items-center gap-2"><i data-lucide="factory" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i><h3 class="font-semibold text-zinc-900 dark:text-zinc-100">工業控制與 OT/IT</h3></div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <span class="tag">三菱 FX5U PLC (ST)</span><span class="tag">GOT HMI</span><span class="tag">RS485 Modbus</span>
+        <span class="tag">研華工業閘道器</span><span class="tag">MQTT</span><span class="tag">Telegraf</span>
+      </div>
+      <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">實作馬達互鎖（Interlock）與異常警報邏輯。</p>
+    </div>
+
+    <!-- DevOps 與現場實戰 -->
+    <div class="reveal print-break-avoid md:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6">
+      <div class="flex items-center gap-2"><i data-lucide="container" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i><h3 class="font-semibold text-zinc-900 dark:text-zinc-100">DevOps 與現場實戰</h3></div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">GitHub Actions</span><span class="tag">GCP</span>
+      </div>
+      <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">中科院專案離島出差、公部門系統駐點維運。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 精選專案 ================= -->
+<section id="projects" class="py-16 md:py-20">
+  <div class="reveal mb-8">
+    <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">02 / Selected Work</p>
+    <h2 class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">精選專案</h2>
+  </div>
+
+  <!-- 主打專案 1 -->
+  <article class="reveal print-break-avoid rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 md:p-8">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 font-mono text-xs text-zinc-500"><span class="rounded border border-cyan-500/40 px-1.5 py-0.5 text-cyan-600 dark:text-cyan-400">FEATURED</span> 錡利鑫實業 ・ 獨立負責</div>
+        <h3 class="mt-3 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">三區雲邊協同溫室環控系統 <span class="text-zinc-400 font-medium">(OT/IT 整合)</span></h3>
+      </div>
+      <div class="flex flex-wrap gap-2"><span class="tag">PLC ST</span><span class="tag">IIoT</span><span class="tag">Edge-Cloud</span></div>
+    </div>
+
+    <!-- 架構圖 -->
+    <div class="mt-8">
+      <div class="mb-3 hidden lg:grid grid-cols-[2fr_1fr_3fr] gap-3 font-mono text-xs uppercase tracking-widest text-zinc-400">
+        <div class="border-t border-zinc-300 dark:border-zinc-700 pt-2">OT · Field</div>
+        <div class="border-t border-zinc-300 dark:border-zinc-700 pt-2">Edge</div>
+        <div class="border-t border-zinc-300 dark:border-zinc-700 pt-2">IT · Cloud</div>
+      </div>
+      <div id="arch" class="flex flex-col lg:flex-row lg:items-stretch gap-2 lg:gap-0">
+        <!-- 節點由 JS 產生 -->
+      </div>
+      <div class="mt-4 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 px-4 py-3 text-sm text-zinc-600 dark:text-zinc-400">
+        <span class="no-print font-mono text-xs text-zinc-400 mr-2">點選節點 →</span><span id="archDesc"></span>
+      </div>
+    </div>
+
+    <ul class="mt-6 grid gap-3 md:grid-cols-3 text-sm">
+      <li class="flex gap-2"><i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>PLC（ST 語言）實作<b class="text-zinc-900 dark:text-zinc-100">馬達互鎖</b>與異常警報，確保設備安全。</span></li>
+      <li class="flex gap-2"><i data-lucide="zap" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>採<b class="text-zinc-900 dark:text-zinc-100">非同步資料管線</b>，寫入不阻塞現場控制節拍。</span></li>
+      <li class="flex gap-2"><i data-lucide="rocket" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>Docker + Nginx + GitHub Actions 完成<b class="text-zinc-900 dark:text-zinc-100">雲端容器化部署</b>。</span></li>
+    </ul>
+  </article>
+
+  <!-- 專案 2–4 -->
+  <div class="mt-4 grid gap-4 md:grid-cols-2">
+    <article class="reveal print-break-avoid group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+      <div class="flex items-center justify-between">
+        <i data-lucide="ticket" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i>
+        <span class="font-mono text-xs text-zinc-500">鑫捷科技</span>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-zinc-900 dark:text-zinc-50">農業部林鐵售票系統維護</h3>
+      <div class="mt-2 flex flex-wrap gap-2"><span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">MSSQL</span></div>
+      <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">前台介面優化；解決<b class="text-zinc-900 dark:text-zinc-100">同時大量搶票之高併發</b>問題，並進行資料庫寫入效能調校。</p>
+    </article>
+
+    <article class="reveal print-break-avoid group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+      <div class="flex items-center justify-between">
+        <i data-lucide="warehouse" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i>
+        <span class="font-mono text-xs text-zinc-500">鑫捷科技</span>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-zinc-900 dark:text-zinc-50">陸軍零附件庫儲派工系統</h3>
+      <div class="mt-2 flex flex-wrap gap-2"><span class="tag">C#</span><span class="tag">WebForms</span><span class="tag">Oracle</span><span class="tag">WinServer</span></div>
+      <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">擔任<b class="text-zinc-900 dark:text-zinc-100">主要維護工程師並派駐現場</b>，確保大型任務型系統穩定運行，即時排除異常。</p>
+    </article>
+
+    <article class="reveal print-break-avoid md:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+      <div class="flex items-center justify-between">
+        <i data-lucide="clipboard-list" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i>
+        <span class="font-mono text-xs text-zinc-500">錡利鑫實業 ・ 鑫捷科技</span>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-zinc-900 dark:text-zinc-50">公部門專案控管與企業 ERP 建置</h3>
+      <div class="mt-2 flex flex-wrap gap-2"><span class="tag">.NET 8</span><span class="tag">FastAPI</span><span class="tag">Vue 3</span><span class="tag">PostgreSQL</span></div>
+      <div class="mt-4 grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p><span class="font-mono text-xs text-cyan-600 dark:text-cyan-400">0 → 1</span><br>主導企業內部 ERP 從零開發，獨立完成架構設計，協助傳產建立數位作業流程。</p>
+        <p><span class="font-mono text-xs text-cyan-600 dark:text-cyan-400">PM</span><br>陸軍 ERP 主要開發；農試所派車、農田水利署財務系統專案主管，負責需求訪談、時程控管與教育訓練。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 經歷時間軸 ================= -->
+<section id="experience" class="py-16 md:py-20">
+  <div class="reveal mb-10">
+    <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">03 / Experience</p>
+    <h2 class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">工作與學經歷</h2>
+  </div>
+
+  <ol class="relative">
+    <li class="reveal print-break-avoid grid gap-2 md:grid-cols-[200px_1fr] md:gap-8 border-t border-zinc-200 dark:border-zinc-800 py-6">
+      <div class="font-mono text-sm text-zinc-500">2025/05 – <span class="text-cyan-600 dark:text-cyan-400">Present</span></div>
+      <div>
+        <h3 class="font-semibold text-zinc-900 dark:text-zinc-100">錡利鑫實業有限公司 <span class="font-normal text-zinc-500">｜ 系統整合測試工程師</span></h3>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">溫室環控 OT/IT 整合、企業 ERP 建置、中科院離島專案支援。</p>
+      </div>
+    </li>
+    <li class="reveal print-break-avoid grid gap-2 md:grid-cols-[200px_1fr] md:gap-8 border-t border-zinc-200 dark:border-zinc-800 py-6">
+      <div class="font-mono text-sm text-zinc-500">2021/10 – 2025/02</div>
+      <div>
+        <h3 class="font-semibold text-zinc-900 dark:text-zinc-100">鑫捷科技股份有限公司 <span class="font-normal text-zinc-500">｜ 軟體主任工程師</span></h3>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">公部門大型系統開發與駐點維護、專案進度控管與風險排除。</p>
+      </div>
+    </li>
+    <li class="reveal print-break-avoid grid gap-2 md:grid-cols-[200px_1fr] md:gap-8 border-t border-zinc-200 dark:border-zinc-800 py-6">
+      <div class="font-mono text-sm text-zinc-500">2015/07 – 2020/06</div>
+      <div>
+        <h3 class="font-semibold text-zinc-900 dark:text-zinc-100">中華民國陸軍 <span class="font-normal text-zinc-500">｜ 副連長 / 營後勤官 / 保修排排長</span></h3>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">人員帶領、工廠保修與物料管理。</p>
+      </div>
+    </li>
+    <li class="reveal print-break-avoid grid gap-2 md:grid-cols-[200px_1fr] md:gap-8 border-y border-zinc-200 dark:border-zinc-800 py-6">
+      <div class="font-mono text-sm text-zinc-500">2011/06 – 2015/06</div>
+      <div>
+        <h3 class="font-semibold text-zinc-900 dark:text-zinc-100">國防大學理工學院 <span class="font-normal text-zinc-500">｜ 環境資訊及工程學系</span></h3>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">大學畢業。</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer id="contact" class="reveal print-break-avoid border-t border-zinc-200 dark:border-zinc-800 py-16">
+  <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">04 / Contact</p>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">把軟體寫進現場，讓設備穩定運轉。</h2>
+      <p class="mt-3 text-sm text-zinc-500 dark:text-zinc-400">可配合出差與現場支援（FAT / SAT）</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <button data-copy-email class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 px-4 py-2.5 font-mono text-sm text-zinc-800 dark:text-zinc-200 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+        <i data-lucide="mail" class="h-4 w-4"></i><span data-email-text></span>
+      </button>
+      <a href="https://github.com/Wayne930105" target="_blank" rel="noopener" class="no-print inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 px-4 py-2.5 text-sm text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition-colors">
+        <i data-lucide="github" class="h-4 w-4"></i> GitHub
+      </a>
+    </div>
+  </div>
+  <p class="mt-12 font-mono text-xs text-zinc-400">© 2026 Wayne Wang</p>
+</footer>
+
+</main>
+
+<!-- Toast -->
+<div id="toast" class="no-print pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-3 opacity-0 inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm text-zinc-800 dark:text-zinc-100 shadow-sm">
+  <i data-lucide="check" class="h-4 w-4 text-emerald-500"></i><span id="toastMsg">已複製</span>
+</div>
+
+<!-- 技術標籤共用樣式（Tailwind CDN 不處理 @apply，因此用一般 CSS） -->
+<style>
+  .tag {
+    display: inline-flex; align-items: center;
+    font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    font-size: 0.8rem; line-height: 1; padding: 0.4em 0.65em; border-radius: 6px;
+    border: 1px solid #e4e4e7; background: #fff; color: #3f3f46;
+  }
+  .dark .tag { border-color: #27272a; background: rgba(24,24,27,.6); color: #d4d4d8; }
+  .tag-accent { border-color: rgba(8,145,178,.45); color: #0e7490; }
+  .dark .tag-accent { border-color: rgba(34,211,238,.4); color: #67e8f9; }
+</style>
+
+<script>
+  const EMAIL = 'o22894968@gmail.com';
+
+  /* ---------- 架構圖 ---------- */
+  const ARCH = [
+    { layer: 'OT',    icon: 'radio',        title: 'RS485 Modbus', sub: '感測器',             desc: '溫濕度、光照等現場感測器，以 RS485 Modbus RTU 串接成感測網路。' },
+    { layer: 'OT',    icon: 'cpu',          title: 'FX5U PLC (ST)', sub: '+ GOT HMI',          desc: '三菱 FX5U 以 ST 語言實作三區環控邏輯、馬達互鎖與異常警報；GOT HMI 提供現場操作畫面。' },
+    { layer: 'Edge',  icon: 'router',       title: 'ICR-2400',     sub: '研華工業閘道器',       desc: '研華 ICR-2400 負責雲邊通訊，將 PLC 資料轉送至雲端。' },
+    { layer: 'Cloud', icon: 'radio-tower',  title: 'MQTT',         sub: '+ Telegraf',          desc: 'MQTT 非同步發佈資料，Telegraf 訂閱並批次寫入，避免阻塞現場控制節拍。' },
+    { layer: 'Cloud', icon: 'database',     title: 'TimescaleDB',  sub: '時序資料庫',           desc: '以 TimescaleDB（PostgreSQL 擴充）儲存高頻時序感測資料。' },
+    { layer: 'Cloud', icon: 'layout-dashboard', title: 'FastAPI + Vue 3', sub: '(Quasar) 儀表板', desc: 'FastAPI 提供資料與設備管理 API；Vue 3 (Quasar) 打造即時監控與遠端操作介面。' },
+  ];
+  const LINKS = ['Modbus', '上拋', 'MQTT', '寫入', 'API'];
+
+  (function buildArch() {
+    const wrap = document.getElementById('arch');
+    const desc = document.getElementById('archDesc');
+    ARCH.forEach((n, i) => {
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.className = 'arch-node flex-1 min-w-0 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] px-3 py-4 text-left lg:text-center';
+      node.innerHTML =
+        '<div class="flex lg:flex-col items-center gap-3 lg:gap-2">' +
+          '<i data-lucide="' + n.icon + '" class="h-5 w-5 shrink-0 text-cyan-600 dark:text-cyan-400"></i>' +
+          '<div class="min-w-0"><div class="font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">' + n.title + '</div>' +
+          '<div class="font-mono text-xs text-zinc-500">' + n.sub + '</div></div>' +
+          '<span class="ml-auto lg:ml-0 font-mono text-[0.7rem] uppercase tracking-wider text-zinc-400 lg:hidden">' + n.layer + '</span>' +
+        '</div>';
+      node.addEventListener('click', () => select(i));
+      node.addEventListener('mouseenter', () => select(i));
+      wrap.appendChild(node);
+
+      if (i < ARCH.length - 1) {
+        const a = document.createElement('div');
+        a.className = 'flex items-center justify-center gap-1 lg:flex-col lg:w-14 shrink-0 text-zinc-400';
+        a.innerHTML =
+          '<i data-lucide="arrow-down" class="h-4 w-4 lg:hidden"></i>' +
+          '<i data-lucide="arrow-right" class="h-4 w-4 hidden lg:block"></i>' +
+          '<span class="font-mono text-[0.7rem]">' + LINKS[i] + '</span>';
+        wrap.appendChild(a);
+      }
+    });
+    function select(i) {
+      wrap.querySelectorAll('.arch-node').forEach((el, k) => el.classList.toggle('active', k === i));
+      desc.textContent = ARCH[i].desc;
+    }
+    select(1);
+  })();
+
+  /* ---------- 圖示 ---------- */
+  if (window.lucide) lucide.createIcons();
+
+  /* ---------- Email ---------- */
+  document.querySelectorAll('[data-email-text]').forEach(el => {
+    el.textContent = el.closest('#hero') ? '(' + EMAIL + ')' : EMAIL;
+  });
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  let toastTimer;
+  function showToast(msg) {
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = EMAIL; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    showToast('已複製 Email：' + EMAIL);
+  }
+  document.querySelectorAll('[data-copy-email]').forEach(b => b.addEventListener('click', copyEmail));
+
+  /* ---------- 深淺色 ---------- */
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  /* ---------- 列印：一律以淺色輸出 ---------- */
+  let wasDark = false;
+  window.addEventListener('beforeprint', () => {
+    wasDark = document.documentElement.classList.contains('dark');
+    document.documentElement.classList.remove('dark');
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  });
+  window.addEventListener('afterprint', () => {
+    if (wasDark) document.documentElement.classList.add('dark');
+  });
+  function printPage() { window.print(); }
+
+  /* ---------- 捲動淡入 ---------- */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+</script>
+</body>
+</html>
