@@ -139,6 +139,14 @@
   }
   .card.lead { border-left: 1mm solid var(--accent); background: linear-gradient(180deg, #FAFCFE, #fff); }
 
+  /* 第 2 頁內容較多：稍微收緊間距 */
+  .page.dense { padding-top: 11mm; }
+  .page.dense .page-body { gap: 4mm; }
+  .page.dense .page-foot { margin-top: 2.5mm; }
+  .page.dense .card { padding: 2.6mm 3.6mm; }
+  .page.dense ul.dots li { margin: 0.7mm 0; }
+  .page.dense .sec-title { margin-bottom: 2.2mm; }
+
   /* ---------- 列印按鈕 ---------- */
   #printBtn {
     position: fixed; top: 18px; right: 18px; z-index: 50;
@@ -310,13 +318,13 @@
 <!-- ======================================================
      第 2 頁：代表專案、學歷培訓與附加資訊
 ====================================================== -->
-<section class="page">
+<section class="page dense">
   <div class="page-body">
 
     <!-- Projects -->
     <section>
       <h2 class="sec-title"><span class="bar"></span>代表專案<span class="en">Key Projects</span></h2>
-      <div class="flex flex-col gap-[3.2mm]">
+      <div class="flex flex-col gap-[2.4mm]">
 
         <article class="card lead">
           <div class="flex items-baseline justify-between gap-[3mm]">
@@ -341,7 +349,19 @@
         </article>
 
         <article class="card">
-          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">02</span>農業部林鐵售票系統維護</h3>
+          <div class="flex items-baseline justify-between gap-[3mm]">
+            <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">02</span>多租戶課程預約 SaaS 平台</h3>
+            <span class="text-[8pt] muted whitespace-nowrap">團隊專案 · 後端主要開發者之一</span>
+          </div>
+          <div class="mt-[1.6mm]"><span class="tag acc">C#</span><span class="tag acc">ASP.NET Core</span><span class="tag">EF Core</span><span class="tag">PostgreSQL</span><span class="tag">Quartz</span><span class="tag">Docker</span><span class="tag">GCP</span></div>
+          <ul class="dots text-[9.3pt]">
+            <li>負責訂單、退款與三家金流串接；以 PostgreSQL 樂觀鎖解決搶課<b>超賣與付款回調重複入帳</b>，並將訂單完成流程重構為事件模式、確保冪等。</li>
+            <li>導入 <b>Quartz 叢集化持久排程</b>，處理未成團自動取消與課程提醒；以 Docker + GitHub Actions 自動部署至 GCP。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">03</span>農業部林鐵售票系統維護</h3>
           <div class="mt-[1.6mm]"><span class="tag acc">C#</span><span class="tag acc">.NET 8</span><span class="tag">MSSQL</span></div>
           <ul class="dots text-[9.3pt]">
             <li>負責前台售票系統維護與操作流程優化，針對同時大量搶票情境進行<b>高併發與資料庫寫入效能調校</b>，顯著提升系統穩定度。</li>
@@ -349,7 +369,7 @@
         </article>
 
         <article class="card">
-          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">03</span>陸軍零附件庫儲派工系統維護</h3>
+          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">04</span>陸軍零附件庫儲派工系統維護</h3>
           <div class="mt-[1.6mm]"><span class="tag acc">C#</span><span class="tag">ASP.NET WebForms</span><span class="tag">Oracle</span><span class="tag">WinServer</span></div>
           <ul class="dots text-[9.3pt]">
             <li>擔任主要維護工程師並<b>派駐現場維運</b>，直接面對現場作業人員快速釐清軟硬體異常，確保大型任務型後勤系統不中斷運行。</li>
@@ -357,11 +377,10 @@
         </article>
 
         <article class="card">
-          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">04</span>公部門系統專案控管與企業 ERP 建置</h3>
+          <h3 class="text-[10.5pt] font-bold"><span class="mono text-sky mr-[1.5mm]">05</span>公部門系統專案控管與企業 ERP 建置</h3>
           <div class="mt-[1.6mm]"><span class="tag acc">.NET 8</span><span class="tag">FastAPI</span><span class="tag">MSSQL</span><span class="tag">PostgreSQL</span><span class="tag">Vue 3</span></div>
           <ul class="dots text-[9.3pt]">
             <li>擔任陸軍 ERP 系統主要開發工程師，負責時程追蹤與操作人員教育訓練；並擔任<b>農試所派車系統、農田水利署財務系統開發專案主管</b>，主導需求分析與風險排除。</li>
-            <li>於現職獨立完成企業內部 ERP 系統架構設計與開發，推動傳統產業數位轉型。</li>
           </ul>
         </article>
       </div>
@@ -392,7 +411,7 @@
     <!-- Additional -->
     <section class="flex-1">
       <h2 class="sec-title"><span class="bar"></span>語言、證照與個人特質<span class="en">Additional Info</span></h2>
-      <div class="grid grid-cols-[24mm_1fr] gap-y-[2.2mm] gap-x-[3mm] text-[9.3pt]">
+      <div class="grid grid-cols-[24mm_1fr] gap-y-[1.3mm] gap-x-[3mm] text-[9.3pt]">
         <div class="font-bold text-accent">語言能力</div>
         <div>英文（聽、說、讀、寫皆中等），可閱讀英文技術文件與 SDK 說明。</div>
         <div class="font-bold text-accent">駕照</div>
