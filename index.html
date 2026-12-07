@@ -293,8 +293,21 @@
     </ul>
   </article>
 
-  <!-- 專案 2–4 -->
+  <!-- 專案 2–5 -->
   <div class="mt-4 grid gap-4 md:grid-cols-2">
+    <article class="reveal print-break-avoid md:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+      <div class="flex items-center justify-between">
+        <i data-lucide="calendar-check" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i>
+        <span class="font-mono text-xs text-zinc-500">團隊專案 ・ 後端主要開發者之一</span>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-zinc-900 dark:text-zinc-50">多租戶課程預約 SaaS 平台</h3>
+      <div class="mt-2 flex flex-wrap gap-2"><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">EF Core</span><span class="tag">PostgreSQL</span><span class="tag">Quartz</span><span class="tag">Docker</span><span class="tag">GCP</span></div>
+      <div class="mt-4 grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p><span class="font-mono text-xs text-cyan-600 dark:text-cyan-400">Concurrency</span><br>負責訂單、退款與三家金流串接；以 PostgreSQL 樂觀鎖解決搶課<b class="text-zinc-900 dark:text-zinc-100">超賣與付款回調重複入帳</b>，訂單完成流程重構為事件模式並確保冪等。</p>
+        <p><span class="font-mono text-xs text-cyan-600 dark:text-cyan-400">Reliability</span><br>導入 <b class="text-zinc-900 dark:text-zinc-100">Quartz 叢集化持久排程</b>，處理未成團自動取消與課程提醒；以 Docker + GitHub Actions 自動部署至 GCP。</p>
+      </div>
+    </article>
+
     <article class="reveal print-break-avoid group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-6 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
       <div class="flex items-center justify-between">
         <i data-lucide="ticket" class="h-5 w-5 text-cyan-600 dark:text-cyan-400"></i>
