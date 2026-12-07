@@ -241,7 +241,7 @@
         <span class="tag">三菱 FX5U PLC (ST)</span><span class="tag">GOT HMI</span><span class="tag">RS485 Modbus</span>
         <span class="tag">研華工業閘道器</span><span class="tag">MQTT</span><span class="tag">Telegraf</span>
       </div>
-      <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">實作馬達互鎖（Interlock）與異常警報邏輯。</p>
+      <p class="mt-4 text-sm text-zinc-500 dark:text-zinc-400">以 FB 功能塊 + 結構體模組化設備控制；異常警報與故障處理邏輯。</p>
     </div>
 
     <!-- DevOps 與現場實戰 -->
@@ -287,8 +287,9 @@
       </div>
     </div>
 
-    <ul class="mt-6 grid gap-3 md:grid-cols-3 text-sm">
-      <li class="flex gap-2"><i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>PLC（ST 語言）實作<b class="text-zinc-900 dark:text-zinc-100">馬達互鎖</b>與異常警報，確保設備安全。</span></li>
+    <ul class="mt-6 grid gap-3 md:grid-cols-2 text-sm">
+      <li class="flex gap-2"><i data-lucide="blocks" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>以 <b class="text-zinc-900 dark:text-zinc-100">FB 功能塊 + 結構體</b>模組化：24 組設備共用 2 個 FB，新增設備只需加一筆設定。</span></li>
+      <li class="flex gap-2"><i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>多層<b class="text-zinc-900 dark:text-zinc-100">故障處理</b>：急停自鎖、感測器異常閂鎖，故障時依設備類型自動接管。</span></li>
       <li class="flex gap-2"><i data-lucide="zap" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>採<b class="text-zinc-900 dark:text-zinc-100">非同步資料管線</b>，寫入不阻塞現場控制節拍。</span></li>
       <li class="flex gap-2"><i data-lucide="rocket" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400"></i><span>Docker + Nginx + GitHub Actions 完成<b class="text-zinc-900 dark:text-zinc-100">雲端容器化部署</b>。</span></li>
     </ul>
@@ -429,7 +430,7 @@
   /* ---------- 架構圖 ---------- */
   const ARCH = [
     { layer: 'OT',    icon: 'radio',        title: 'RS485 Modbus', sub: '感測器',             desc: '溫濕度、光照等現場感測器，以 RS485 Modbus RTU 串接成感測網路。' },
-    { layer: 'OT',    icon: 'cpu',          title: 'FX5U PLC (ST)', sub: '+ GOT HMI',          desc: '三菱 FX5U 以 ST 語言實作三區環控邏輯、馬達互鎖與異常警報；GOT HMI 提供現場操作畫面。' },
+    { layer: 'OT',    icon: 'cpu',          title: 'FX5U PLC (ST)', sub: '+ GOT HMI',          desc: '三菱 FX5U 以 ST 語言實作三區環控邏輯：FB 功能塊 + 結構體模組化設備控制，含急停鎖存、感測器異常保護與故障接管；GOT HMI 提供現場操作畫面。' },
     { layer: 'Edge',  icon: 'router',       title: 'ICR-2400',     sub: '研華工業閘道器',       desc: '研華 ICR-2400 負責雲邊通訊，將 PLC 資料轉送至雲端。' },
     { layer: 'Cloud', icon: 'radio-tower',  title: 'MQTT',         sub: '+ Telegraf',          desc: 'MQTT 非同步發佈資料，Telegraf 訂閱並批次寫入，避免阻塞現場控制節拍。' },
     { layer: 'Cloud', icon: 'database',     title: 'TimescaleDB',  sub: '時序資料庫',           desc: '以 TimescaleDB（PostgreSQL 擴充）儲存高頻時序感測資料。' },

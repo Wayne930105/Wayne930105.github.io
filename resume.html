@@ -222,7 +222,7 @@
           </div>
           <ul class="dots text-[8.6pt] mt-[0.5mm] muted">
             <li>異常警報與故障處理邏輯</li>
-            <li>模組化 / 物件導向程式設計</li>
+            <li>FB 功能塊 + 結構體模組化設計</li>
           </ul>
         </div>
 
@@ -318,7 +318,8 @@
             <span class="px-[1.8mm] py-[0.8mm] rounded bg-[#E6F0F8] text-accent font-semibold">TimescaleDB / Dashboard</span>
           </div>
           <ul class="dots text-[9.3pt]">
-            <li>獨立設計並實作底層<b>馬達互鎖（Interlock）與異常警報安全邏輯</b>，確保設備動作防呆。</li>
+            <li>以 <b>FB 功能塊 + 結構體</b>將設備控制模組化：24 組設備共用 2 個 FB，差異由參數結構體決定，新增設備只需加一筆設定；RS-485 18 站輪詢與 18 組警報規則改為表格驅動。</li>
+            <li>設計多層<b>故障處理</b>：急停自鎖與人工復歸、感測器跳動保護與異常閂鎖（需人工確認解除），感測器故障時依設備類型自動接管（風扇維持、水泵停止、捲簾走完行程）。</li>
             <li>透過研華 ICR-2400 閘道器搭配 MQTT + Telegraf 非同步寫入 TimescaleDB，<b>將高頻資料採集與現場控制迴路解耦</b>，不影響控制節拍；並以 Docker + GitHub Actions 完成雲端自動化部署。</li>
           </ul>
         </article>
